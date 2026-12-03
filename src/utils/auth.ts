@@ -11,6 +11,15 @@ export const auth = betterAuth({
   database: prismaAdapter(prisma, {
     provider: "mongodb",
   }),
+  user: {
+    modelName: "admin",
+    additionalFields: {
+      // password: {
+      //   type: "string",
+      //   required: true,
+      // },
+    },
+  },
   plugins: [
     ...((process.env.BETTER_AUTH_URL?.includes("localhost") ?? false)
       ? [testUtils()]
