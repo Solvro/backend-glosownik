@@ -13,7 +13,16 @@ export const auth = betterAuth({
   }),
   user: {
     modelName: "admin",
-    additionalFields: {},
+    additionalFields: {
+      name: {
+        type: "string",
+        required: false,
+      },
+      surname: {
+        type: "string",
+        required: false,
+      },
+    },
   },
   plugins: [
     ...((process.env.BETTER_AUTH_URL?.includes("localhost") ?? false)
