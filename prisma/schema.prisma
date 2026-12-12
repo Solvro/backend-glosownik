@@ -10,17 +10,18 @@ datasource db {
 }
 
 model Admin {
-  id    String  @id @map("_id")
-  email String  @unique
-  name  String?
+  id      String  @id @map("_id")
+  email   String  @unique
+  name    String?
   surname String?
 
-  emailVerified Boolean   @default(false)
-  image         String?
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
-  sessions      Session[]
-  accounts      Account[]
+  emailVerified  Boolean         @default(false)
+  image          String?
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  sessions       Session[]
+  accounts       Account[]
+  votingSessions VotingSession[]
 
   @@map("admin")
 }
@@ -79,18 +80,18 @@ enum VotingStatus {
 }
 
 model VotingSession {
-  id String @id @map("_id")
-  adminId String
-  admin   Admin  @relation(fields: [adminId], references: [id], onDelete: Restrict)
-  name String
-  description String
-  status VotingStatus
+  id                   String       @id @map("_id")
+  adminId              String
+  admin                Admin        @relation(fields: [adminId], references: [id], onDelete: Restrict)
+  name                 String
+  description          String?
+  status               VotingStatus
   activeQuestionNumber Int?
-  referenceLink String
-  votersList String[]
-  authorizedVoters String[]
-  startTime DateTime
-  endTime DateTime
+  referenceLink        String?
+  votersList           String[]
+  authorizedVoters     String[]
+  startTime            DateTime
+  endTime              DateTime
 
   @@map("voting_session")
 }
