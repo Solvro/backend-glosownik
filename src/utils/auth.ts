@@ -5,7 +5,6 @@ import { testUtils } from "better-auth/plugins";
 import { prisma } from "./prisma";
 
 export const auth = betterAuth({
-  basePath: "api/v1/path",
   emailAndPassword: {
     enabled: true,
   },

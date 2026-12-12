@@ -24,6 +24,6 @@ export class AppModule implements NestModule {
     consumer
       .apply(express.json(), express.urlencoded({ extended: true }))
       .exclude({ path: "api/v1/auth/*path", method: RequestMethod.ALL })
-      .forRoutes("*");
+      .forRoutes("*path");
   }
 }
