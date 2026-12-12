@@ -1,9 +1,9 @@
 import { AllowAnonymous } from "@thallesp/nestjs-better-auth";
 
 import { Controller, Get, Header } from "@nestjs/common";
+import { ApiOkResponse, ApiOperation, ApiTags } from "@nestjs/swagger";
 
 import { AppService } from "./app.service";
-import { ApiOkResponse, ApiOperation, ApiTags } from "@nestjs/swagger";
 
 @ApiTags("app")
 @Controller()

@@ -1,10 +1,10 @@
 import { AllowAnonymous } from "@thallesp/nestjs-better-auth";
 
 import { Body, Controller, HttpCode, Post } from "@nestjs/common";
+import { ApiOkResponse, ApiOperation, ApiTags } from "@nestjs/swagger";
 
 import { DevelopmentService } from "./development.service";
 import type { SignUpDTO } from "./development.service";
-import { ApiOkResponse, ApiOperation, ApiTags } from "@nestjs/swagger";
 
 @AllowAnonymous()
 @ApiTags("development")
