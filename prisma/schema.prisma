@@ -71,3 +71,26 @@ model Verification {
   @@index([identifier])
   @@map("verification")
 }
+
+enum VotingStatus {
+  ACTIVE
+  SCHEDULED
+  ARCHIVED
+}
+
+model VotingSession {
+  id String @id @map("_id")
+  adminId String
+  admin   Admin  @relation(fields: [adminId], references: [id], onDelete: Restrict)
+  name String
+  description String
+  status VotingStatus
+  activeQuestionNumber Int?
+  referenceLink String
+  votersList String[]
+  authorizedVoters String[]
+  startTime DateTime
+  endTime DateTime
+
+  @@map("voting_session")
+}
