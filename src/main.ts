@@ -3,10 +3,21 @@ import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger";
 
 import { AppModule } from "./app.module";
 
+function getOrigins(): string[] {
+  return (process.env.CORS_ORIGIN ?? "")
+    .split(",")
+    .map((origin) => origin.trim())
+    .filter(Boolean);
+}
+
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, {
     bodyParser: false, //required for better auth
     //bodyParser functionality is restored in app.module.ts file
+  });
+  app.enableCors({
+    origin: getOrigins(),
+    credentials: true,
   });
 
   const config = new DocumentBuilder()
