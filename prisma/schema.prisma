@@ -79,6 +79,35 @@ enum VotingStatus {
   ARCHIVED
 }
 
+enum VotersListType {
+  WHITELIST
+}
+
+type WhiteListVotersList { //type wskazuje na embedding zamiast typowej referencji (do innej kolekcji)
+  email            String
+  name             String
+  surname          String
+  verificationCode String?
+}
+
+type VotersList {
+  type    VotersListType
+  content WhiteListVotersList[]
+}
+
+model AuthorizedVoter {
+  id                    String   @id @default(auto()) @map("_id") @db.ObjectId
+  name                  String
+  surname               String
+  isPresent             Boolean
+  isAddedManually       Boolean
+  hasResponded          Boolean
+  respondedQuestionIDs  String[]
+
+  votingSessionId String
+  votingSession VotingSession @relation(fields: [votingSessionId], references: [id])
+}
+
 model VotingSession {
   id                   String       @id @map("_id")
   adminId              String
@@ -88,8 +117,8 @@ model VotingSession {
   status               VotingStatus
   activeQuestionNumber Int?
   referenceLink        String?
-  votersList           String[]
-  authorizedVoters     String[]
+  votersList           VotersList[]
+  authorizedVoters     AuthorizedVoter[]
   startTime            DateTime
   endTime              DateTime
 
