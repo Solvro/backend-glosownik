@@ -9,7 +9,7 @@ export const auth = betterAuth({
   emailAndPassword: {
     enabled: true,
   },
-  rustedOrigins: getOrigins(),
+  trustedOrigins: getOrigins(),
   database: prismaAdapter(prisma, {
     provider: "mongodb",
   }),
