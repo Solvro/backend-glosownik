@@ -13,9 +13,15 @@ import { AppService } from "./app.service";
 import { DevelopmentModule } from "./development/development.module";
 import { PrismaModule } from "./prisma/prisma.module";
 import { auth } from "./utils/auth";
+import { VotingSessionModule } from "./voting-session/voting-session.module";
 
 @Module({
-  imports: [PrismaModule, AuthModule.forRoot({ auth }), DevelopmentModule],
+  imports: [
+    PrismaModule,
+    AuthModule.forRoot({ auth }),
+    DevelopmentModule,
+    VotingSessionModule,
+  ],
   controllers: [AppController],
   providers: [AppService],
 })
