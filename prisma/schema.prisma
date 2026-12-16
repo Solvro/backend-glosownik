@@ -117,10 +117,13 @@ model VotingSession {
   status               VotingStatus
   activeQuestionNumber Int?
   referenceLink        String?
-  votersList           VotersList[]
+  votersList           VotersList?
   authorizedVoters     AuthorizedVoter[]
   startTime            DateTime
   endTime              DateTime
+
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
 
   @@map("voting_session")
 }
