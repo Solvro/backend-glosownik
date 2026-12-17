@@ -107,6 +107,8 @@ model AuthorizedVoter {
 
   votingSessionId String
   votingSession VotingSession @relation(fields: [votingSessionId], references: [id])
+
+  @@map("authorized_voter")
 }
 
 model VotingSession {

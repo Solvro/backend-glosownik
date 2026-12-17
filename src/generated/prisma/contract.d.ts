@@ -18,7 +18,7 @@ import type {
 } from "@prisma/orm-mongo/contract-types";
 
 export type StorageHash =
-  StorageHashBase<"692bea27ededdf252cc5b313a592cbf138f1c587a31d98ab029d6818029fba8e">;
+  StorageHashBase<"5f4c1672757bb5ae77de2cf16227e70c96b5bc4688499c5f543e9e8762be5d14">;
 export type ExecutionHash = ExecutionHashBase<string>;
 export type ProfileHash =
   ProfileHashBase<"67feb08173c52ded68d78fc12ab21d028c4bb9a0b90d162f518e67a8bad4c589">;
@@ -194,41 +194,6 @@ type ContractBase = Omit<
         readonly kind: "mongo-database";
         readonly entries: {
           readonly collection: {
-            readonly AuthorizedVoter: {
-              readonly kind: "mongo-collection";
-              readonly validator: {
-                readonly jsonSchema: {
-                  readonly additionalProperties: false;
-                  readonly bsonType: "object";
-                  readonly properties: {
-                    readonly _id: { readonly bsonType: "string" };
-                    readonly hasResponded: { readonly bsonType: "bool" };
-                    readonly isAddedManually: { readonly bsonType: "bool" };
-                    readonly isPresent: { readonly bsonType: "bool" };
-                    readonly name: { readonly bsonType: "string" };
-                    readonly respondedQuestionIDs: {
-                      readonly bsonType: "array";
-                      readonly items: { readonly bsonType: "string" };
-                    };
-                    readonly surname: { readonly bsonType: "string" };
-                    readonly votingSessionId: { readonly bsonType: "string" };
-                  };
-                  readonly required: readonly [
-                    "_id",
-                    "hasResponded",
-                    "isAddedManually",
-                    "isPresent",
-                    "name",
-                    "respondedQuestionIDs",
-                    "surname",
-                    "votingSessionId",
-                  ];
-                };
-                readonly kind: "mongo-validator";
-                readonly validationAction: "error";
-                readonly validationLevel: "strict";
-              };
-            };
             readonly account: {
               readonly indexes: readonly [
                 {
@@ -325,6 +290,41 @@ type ContractBase = Omit<
                     "email",
                     "emailVerified",
                     "updatedAt",
+                  ];
+                };
+                readonly kind: "mongo-validator";
+                readonly validationAction: "error";
+                readonly validationLevel: "strict";
+              };
+            };
+            readonly authorized_voter: {
+              readonly kind: "mongo-collection";
+              readonly validator: {
+                readonly jsonSchema: {
+                  readonly additionalProperties: false;
+                  readonly bsonType: "object";
+                  readonly properties: {
+                    readonly _id: { readonly bsonType: "string" };
+                    readonly hasResponded: { readonly bsonType: "bool" };
+                    readonly isAddedManually: { readonly bsonType: "bool" };
+                    readonly isPresent: { readonly bsonType: "bool" };
+                    readonly name: { readonly bsonType: "string" };
+                    readonly respondedQuestionIDs: {
+                      readonly bsonType: "array";
+                      readonly items: { readonly bsonType: "string" };
+                    };
+                    readonly surname: { readonly bsonType: "string" };
+                    readonly votingSessionId: { readonly bsonType: "string" };
+                  };
+                  readonly required: readonly [
+                    "_id",
+                    "hasResponded",
+                    "isAddedManually",
+                    "isPresent",
+                    "name",
+                    "respondedQuestionIDs",
+                    "surname",
+                    "votingSessionId",
                   ];
                 };
                 readonly kind: "mongo-validator";
@@ -580,10 +580,6 @@ type ContractBase = Omit<
   readonly target: "mongo";
   readonly targetFamily: "mongo";
   readonly roots: {
-    readonly AuthorizedVoter: {
-      readonly namespace: "__unbound__" & NamespaceId;
-      readonly model: "AuthorizedVoter";
-    };
     readonly account: {
       readonly namespace: "__unbound__" & NamespaceId;
       readonly model: "Account";
@@ -591,6 +587,10 @@ type ContractBase = Omit<
     readonly admin: {
       readonly namespace: "__unbound__" & NamespaceId;
       readonly model: "Admin";
+    };
+    readonly authorized_voter: {
+      readonly namespace: "__unbound__" & NamespaceId;
+      readonly model: "AuthorizedVoter";
     };
     readonly session: {
       readonly namespace: "__unbound__" & NamespaceId;
@@ -923,7 +923,7 @@ type ContractBase = Omit<
               };
             };
             readonly storage: {
-              readonly collection: "AuthorizedVoter";
+              readonly collection: "authorized_voter";
               readonly fields: {
                 readonly hasResponded: { readonly field: "hasResponded" };
                 readonly id: { readonly field: "_id" };

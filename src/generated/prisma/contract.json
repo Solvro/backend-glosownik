@@ -4,16 +4,16 @@
   "target": "mongo",
   "profileHash": "67feb08173c52ded68d78fc12ab21d028c4bb9a0b90d162f518e67a8bad4c589",
   "roots": {
-    "AuthorizedVoter": {
-      "model": "AuthorizedVoter",
-      "namespace": "__unbound__"
-    },
     "account": {
       "model": "Account",
       "namespace": "__unbound__"
     },
     "admin": {
       "model": "Admin",
+      "namespace": "__unbound__"
+    },
+    "authorized_voter": {
+      "model": "AuthorizedVoter",
       "namespace": "__unbound__"
     },
     "session": {
@@ -415,7 +415,7 @@
               }
             },
             "storage": {
-              "collection": "AuthorizedVoter",
+              "collection": "authorized_voter",
               "fields": {
                 "hasResponded": {
                   "field": "hasResponded"
@@ -789,57 +789,6 @@
       "__unbound__": {
         "entries": {
           "collection": {
-            "AuthorizedVoter": {
-              "kind": "mongo-collection",
-              "validator": {
-                "jsonSchema": {
-                  "additionalProperties": false,
-                  "bsonType": "object",
-                  "properties": {
-                    "_id": {
-                      "bsonType": "string"
-                    },
-                    "hasResponded": {
-                      "bsonType": "bool"
-                    },
-                    "isAddedManually": {
-                      "bsonType": "bool"
-                    },
-                    "isPresent": {
-                      "bsonType": "bool"
-                    },
-                    "name": {
-                      "bsonType": "string"
-                    },
-                    "respondedQuestionIDs": {
-                      "bsonType": "array",
-                      "items": {
-                        "bsonType": "string"
-                      }
-                    },
-                    "surname": {
-                      "bsonType": "string"
-                    },
-                    "votingSessionId": {
-                      "bsonType": "string"
-                    }
-                  },
-                  "required": [
-                    "_id",
-                    "hasResponded",
-                    "isAddedManually",
-                    "isPresent",
-                    "name",
-                    "respondedQuestionIDs",
-                    "surname",
-                    "votingSessionId"
-                  ]
-                },
-                "kind": "mongo-validator",
-                "validationAction": "error",
-                "validationLevel": "strict"
-              }
-            },
             "account": {
               "indexes": [
                 {
@@ -964,6 +913,57 @@
                     "email",
                     "emailVerified",
                     "updatedAt"
+                  ]
+                },
+                "kind": "mongo-validator",
+                "validationAction": "error",
+                "validationLevel": "strict"
+              }
+            },
+            "authorized_voter": {
+              "kind": "mongo-collection",
+              "validator": {
+                "jsonSchema": {
+                  "additionalProperties": false,
+                  "bsonType": "object",
+                  "properties": {
+                    "_id": {
+                      "bsonType": "string"
+                    },
+                    "hasResponded": {
+                      "bsonType": "bool"
+                    },
+                    "isAddedManually": {
+                      "bsonType": "bool"
+                    },
+                    "isPresent": {
+                      "bsonType": "bool"
+                    },
+                    "name": {
+                      "bsonType": "string"
+                    },
+                    "respondedQuestionIDs": {
+                      "bsonType": "array",
+                      "items": {
+                        "bsonType": "string"
+                      }
+                    },
+                    "surname": {
+                      "bsonType": "string"
+                    },
+                    "votingSessionId": {
+                      "bsonType": "string"
+                    }
+                  },
+                  "required": [
+                    "_id",
+                    "hasResponded",
+                    "isAddedManually",
+                    "isPresent",
+                    "name",
+                    "respondedQuestionIDs",
+                    "surname",
+                    "votingSessionId"
                   ]
                 },
                 "kind": "mongo-validator",
@@ -1270,7 +1270,7 @@
         "kind": "mongo-database"
       }
     },
-    "storageHash": "692bea27ededdf252cc5b313a592cbf138f1c587a31d98ab029d6818029fba8e"
+    "storageHash": "5f4c1672757bb5ae77de2cf16227e70c96b5bc4688499c5f543e9e8762be5d14"
   },
   "requiredCapabilities": [],
   "extensions": {},
