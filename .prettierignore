@@ -1,1 +1,6 @@
-generated/prisma/**
+# Wygenerowany kontrakt Prisma 8
+src/prisma/contract.json
+src/prisma/contract.d.ts
+
+# Wygenerowane migracje i snapshoty Prisma 8
+migrations/
