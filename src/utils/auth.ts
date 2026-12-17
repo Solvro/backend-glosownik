@@ -2,12 +2,14 @@ import { prismaAdapter } from "@better-auth/prisma-adapter";
 import { betterAuth } from "better-auth";
 import { testUtils } from "better-auth/plugins";
 
+import { getOrigins } from "./get-origins";
 import { prisma } from "./prisma";
 
 export const auth = betterAuth({
   emailAndPassword: {
     enabled: true,
   },
+  trustedOrigins: getOrigins(),
   database: prismaAdapter(prisma, {
     provider: "mongodb",
   }),
