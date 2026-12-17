@@ -1,9 +1,10 @@
-import { prismaAdapter } from "@better-auth/prisma-adapter";
+//import { prismaAdapter } from "@better-auth/prisma-adapter";
 import { betterAuth } from "better-auth";
+import { prisma8Adapter } from "better-auth-adapter-prisma8";
 import { testUtils } from "better-auth/plugins";
 
 import { getOrigins } from "./get-origins";
-import { prisma } from "./prisma";
+import { database } from "./prisma";
 
 export const auth = betterAuth({
   basePath: "/api/v1/auth",
@@ -11,9 +12,13 @@ export const auth = betterAuth({
     enabled: true,
   },
   trustedOrigins: getOrigins(),
-  database: prismaAdapter(prisma, {
+  database: prisma8Adapter(database, {
     provider: "mongodb",
+    transaction: false,
   }),
+  // database: prismaAdapter(prisma, {
+  //   provider: "mongodb",
+  // }),
   user: {
     modelName: "admin",
     additionalFields: {
