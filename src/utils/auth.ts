@@ -6,6 +6,7 @@ import { getOrigins } from "./get-origins";
 import { prisma } from "./prisma";
 
 export const auth = betterAuth({
+  basePath: "/api/v1/auth",
   emailAndPassword: {
     enabled: true,
   },
