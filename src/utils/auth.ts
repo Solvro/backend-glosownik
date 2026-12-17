@@ -16,9 +16,6 @@ export const auth = betterAuth({
     provider: "mongodb",
     transaction: false,
   }),
-  // database: prismaAdapter(prisma, {
-  //   provider: "mongodb",
-  // }),
   user: {
     modelName: "admin",
     additionalFields: {

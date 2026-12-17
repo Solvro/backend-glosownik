@@ -26,7 +26,7 @@ Głosownik to projekt aplikacji webowej, co pozwoli na łatwy i szybki dostęp z
 
 # Development
 
-## Setup projektu
+## Setup projektu (ZMIANY, nie mam pewności na 100 że wszystko pójdzie od strzała)
 
 ### Kod źrodłówy
 
@@ -34,6 +34,17 @@ Po sklonowaniu repo, zacznij od instalacji zależności:
 
 ```bash
 $ pnpm install
+```
+
+### .env
+
+Pamiętajcie o uzupełnieniu pliku .env zgodnie z wzorcem w pliku .env.example
+
+```bash
+DATABASE_URL=
+BETTER_AUTH_SECRET=
+BETTER_AUTH_URL=
+CORS_ORIGIN= # po przecinku
 ```
 
 ### Baza danych
@@ -46,50 +57,31 @@ Najpierw uruchom kontener dockerowy z bazą danych:
 $ pnpm db:up
 ```
 
-Następnie zainicjalizuj repliki za pomocą tego polecenia:
-
-```bash
-$ pnpm db:init-rs
-```
-
-Potem dodaj nowego użytkownika do bazy danych
-
-```bash
-$ pnpm db:create-user
-```
-
-### .env
-
-Pamiętajcie o uzupełnieniu pliku .env zgodnie z wzorcem w pliku .env.example
-
-```bash
-DATABASE_URL=
-BETTER_AUTH_SECRET=
-BETTER_AUTH_URL=
-```
-
 ### Prisma
 
-Następnie, musisz wygenerować klienta Prismy (Prisma Client), ponieważ ta biblioteka generowana jest dynamicznie
+W nowej wersji Prismy nie musimy generować za każdym razem biblioteki klienta (robimy to tylko w przypadku zmian w schemacie/kontrakcie)
+
+Kontrakt używany przez backend oraz migracja do bazy danych znajdują się w repozytorium.
+
+Aby wykonać migrację, użyj:
 
 ```bash
-$ npx prisma generate
+$ pnpm db:migrate
 ```
 
-lub
+W przypadku aktualizacji schematu w prisma/contract.prisma, wygeneruj kontrakt
 
 ```bash
-$ pnpm prisma generate
+$ pnpm prisma contract emit
 ```
 
-Na końcu zaktualizuj bazę danych o nowy schemat:
+Oraz zaplanuj migrację za pomocą:
 
 ```bash
-$ pnpm prisma db push
+$ pnpm prisma migration plan --name opis_zmiany
 ```
 
-**Uwaga**
-Polecenia `prisma generate` oraz `prisma db push` musisz używać **ZA KAŻDYM RAZEM** kiedy dokonujesz zmian w schema.prisma
+Potem puść nową migrację
 
 ## Uruchamianie projektu
 

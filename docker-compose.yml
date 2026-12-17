@@ -15,7 +15,7 @@ services:
       echo 'HeresToTheCrazyOnes' > /tmp/keyfile && 
       chmod 400 /tmp/keyfile && 
       chown 999:999 /tmp/keyfile && 
-      exec mongod --replSet rs0 --bind_ip_all --keyFile /tmp/keyfile
+      exec docker-entrypoint.sh mongod --replSet rs0 --bind_ip_all --keyFile /tmp/keyfile
       "
     volumes:
       - mongo-data:/data/db
