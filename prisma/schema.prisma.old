@@ -10,15 +10,15 @@ datasource db {
 }
 
 model Admin {
-  id      String  @id @map("_id")
+  id      String @id @default(auto()) @map("_id") @db.ObjectId
   email   String  @unique
   name    String?
   surname String?
 
-  emailVerified  Boolean         @default(false)
+  emailVerified  Boolean          //add default -> false
   image          String?
-  createdAt      DateTime        @default(now())
-  updatedAt      DateTime        @updatedAt
+  createdAt      DateTime         //add default -> timestamp
+  updatedAt      DateTime         //add default -> now()
   sessions       Session[]
   accounts       Account[]
   votingSessions VotingSession[]
@@ -27,7 +27,7 @@ model Admin {
 }
 
 model Session {
-  id        String   @id @map("_id")
+  id        String @id @default(auto()) @map("_id") @db.ObjectId
   expiresAt DateTime
   token     String
   createdAt DateTime @default(now())
@@ -35,18 +35,18 @@ model Session {
   ipAddress String?
   userAgent String?
   userId    String
-  admin     Admin    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  admin     Admin    @relation(fields: [userId], references: [id]) //add onDelete: cascade action
 
   @@index([userId])
   @@map("session")
 }
 
 model Account {
-  id                    String    @id @map("_id")
+  id                    String @id @default(auto()) @map("_id") @db.ObjectId
   accountId             String
   providerId            String
   userId                String
-  admin                 Admin     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  admin                 Admin     @relation(fields: [userId], references: [id]) //add onDelete: cascade action
   accessToken           String?
   refreshToken          String?
   idToken               String?
@@ -62,7 +62,7 @@ model Account {
 }
 
 model Verification {
-  id         String   @id @map("_id")
+  id         String @id @default(auto()) @map("_id") @db.ObjectId
   identifier String
   value      String
   expiresAt  DateTime
@@ -109,9 +109,9 @@ model AuthorizedVoter {
 }
 
 model VotingSession {
-  id                   String       @id @map("_id")
+  id                   String       @id @default(auto()) @map("_id") @db.ObjectId
   adminId              String
-  admin                Admin        @relation(fields: [adminId], references: [id], onDelete: Restrict)
+  admin                Admin        @relation(fields: [adminId], references: [id]) //add onDelete: restrict
   name                 String
   description          String?
   status               VotingStatus

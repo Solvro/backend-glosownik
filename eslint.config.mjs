@@ -7,5 +7,7 @@ export default solvro([
     ".commitlintrc.js",
     "eslint.config.mjs",
     ".dist/**",
+    "./migrations/**",
+    "prisma.config.ts",
   ]),
 ]);
