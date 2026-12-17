@@ -2,7 +2,7 @@ version: "3.8"
 
 services:
   mongo:
-    image: mongo:7
+    image: mongo:8
     container_name: glosownik-database
     restart: always
     environment:
@@ -15,14 +15,16 @@ services:
       echo 'HeresToTheCrazyOnes' > /tmp/keyfile && 
       chmod 400 /tmp/keyfile && 
       chown 999:999 /tmp/keyfile && 
-      exec mongod --replSet rs0 --bind_ip_all --keyFile /tmp/keyfile
+      exec docker-entrypoint.sh mongod --replSet rs0 --bind_ip_all --keyFile /tmp/keyfile
       "
     volumes:
-      - mongo_data:/data/db
+      - mongo-data:/data/db
+      - mongo-config:/data/configdb # Persist MongoDB configuration
     healthcheck:
       test: test $$(echo "rs.initiate({_id:'rs0',members:[{_id:0,host:\"localhost:27017\"}]}).ok || rs.status().ok" | mongosh -u glosownik -p glosownik --authenticationDatabase admin --port 27017 --quiet) -eq 1
       interval: 10s
       start_period: 30s
 
 volumes:
-  mongo_data:
+  mongo-data:
+  mongo-config:

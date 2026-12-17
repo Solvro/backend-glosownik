@@ -1,12 +1,9 @@
 import "dotenv/config";
+import { database } from "src/utils/prisma";
 
-import { Injectable, OnModuleInit } from "@nestjs/common";
-
-import { PrismaClient } from "../generated/prisma/client";
+import { Injectable } from "@nestjs/common";
 
 @Injectable()
-export class PrismaService extends PrismaClient implements OnModuleInit {
-  async onModuleInit() {
-    await this.$connect();
-  }
+export class PrismaService {
+  readonly database = database;
 }

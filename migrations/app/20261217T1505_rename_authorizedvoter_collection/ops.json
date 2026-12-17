@@ -1,0 +1,77 @@
+[
+  {
+    "id": "collection.AuthorizedVoter.rename(authorized_voter)",
+    "label": "Rename collection AuthorizedVoter to authorized_voter",
+    "operationClass": "widening",
+    "precheck": [
+      {
+        "description": "collection AuthorizedVoter exists",
+        "source": {
+          "kind": "listCollections"
+        },
+        "filter": {
+          "kind": "field",
+          "field": "name",
+          "op": "$eq",
+          "value": "AuthorizedVoter"
+        },
+        "expect": "exists",
+        "object": "collection \"AuthorizedVoter\""
+      },
+      {
+        "description": "collection authorized_voter does not exist",
+        "source": {
+          "kind": "listCollections"
+        },
+        "filter": {
+          "kind": "field",
+          "field": "name",
+          "op": "$eq",
+          "value": "authorized_voter"
+        },
+        "expect": "notExists",
+        "object": "collection \"authorized_voter\""
+      }
+    ],
+    "execute": [
+      {
+        "description": "rename collection AuthorizedVoter to authorized_voter",
+        "command": {
+          "kind": "renameCollection",
+          "collection": "AuthorizedVoter",
+          "to": "authorized_voter"
+        }
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "collection authorized_voter exists",
+        "source": {
+          "kind": "listCollections"
+        },
+        "filter": {
+          "kind": "field",
+          "field": "name",
+          "op": "$eq",
+          "value": "authorized_voter"
+        },
+        "expect": "exists",
+        "object": "collection \"authorized_voter\""
+      },
+      {
+        "description": "collection AuthorizedVoter does not exist",
+        "source": {
+          "kind": "listCollections"
+        },
+        "filter": {
+          "kind": "field",
+          "field": "name",
+          "op": "$eq",
+          "value": "AuthorizedVoter"
+        },
+        "expect": "notExists",
+        "object": "collection \"AuthorizedVoter\""
+      }
+    ]
+  }
+]
