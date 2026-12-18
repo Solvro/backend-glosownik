@@ -83,7 +83,7 @@ enum VotersListType {
   WHITELIST
 }
 
-type WhiteListVotersList { //type wskazuje na embedding zamiast typowej referencji (do innej kolekcji)
+type WhiteListVotersList {
   email            String
   name             String
   surname          String
@@ -96,22 +96,22 @@ type VotersList {
 }
 
 model AuthorizedVoter {
-  id                    String   @id @default(auto()) @map("_id") @db.ObjectId
-  name                  String
-  surname               String
-  isPresent             Boolean
-  isAddedManually       Boolean
-  hasResponded          Boolean
-  respondedQuestionIDs  String[]
+  id                   String   @id @default(auto()) @map("_id") @db.ObjectId
+  name                 String
+  surname              String
+  isPresent            Boolean
+  isAddedManually      Boolean
+  hasResponded         Boolean
+  respondedQuestionIDs String[]
 
   votingSessionId String
-  votingSession VotingSession @relation(fields: [votingSessionId], references: [id])
+  votingSession   VotingSession @relation(fields: [votingSessionId], references: [id])
 }
 
 model VotingSession {
-  id                   String       @id @map("_id")
+  id                   String            @id @map("_id")
   adminId              String
-  admin                Admin        @relation(fields: [adminId], references: [id], onDelete: Restrict)
+  admin                Admin             @relation(fields: [adminId], references: [id], onDelete: Restrict)
   name                 String
   description          String?
   status               VotingStatus
@@ -119,11 +119,11 @@ model VotingSession {
   referenceLink        String?
   votersList           VotersList?
   authorizedVoters     AuthorizedVoter[]
-  startTime            DateTime
-  endTime              DateTime
+  startTime            DateTime?
+  endTime              DateTime?
 
-  createdAt            DateTime @default(now())
-  updatedAt            DateTime @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@map("voting_session")
 }
