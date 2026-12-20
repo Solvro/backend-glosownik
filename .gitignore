@@ -60,3 +60,7 @@ report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
 /.cursor/skills
 /.devin/skills
 /src/generated/prisma
+/COMMANDS.md
+/migrations/snapshots/69b387dc3aaa0d652c2d0d021b7c284077d05d476b59f9f40a0ebb096cd07c72/contract.json
+/migrations/snapshots/69b387dc3aaa0d652c2d0d021b7c284077d05d476b59f9f40a0ebb096cd07c72/contract.d.ts
+/src/generated/prisma

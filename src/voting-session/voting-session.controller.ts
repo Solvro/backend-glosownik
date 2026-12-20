@@ -1,3 +1,6 @@
+import { Session } from "@thallesp/nestjs-better-auth";
+import type { UserSession } from "@thallesp/nestjs-better-auth";
+
 import { Controller, Post } from "@nestjs/common";
 import { ApiOkResponse, ApiOperation, ApiTags } from "@nestjs/swagger";
 
@@ -11,7 +14,7 @@ export class VotingSessionController {
   @Post()
   @ApiOperation({ description: "Zmienic to potem" })
   @ApiOkResponse({ description: "to też" })
-  create(): string {
-    return this.votingSessionService.createVotingSession();
+  async create(@Session() session: UserSession) {
+    return this.votingSessionService.createVotingSession(session.user.id);
   }
 }
