@@ -80,20 +80,24 @@ enum VotingStatus {
   ARCHIVED
 }
 
-enum VotersListType {
-  WHITELIST
-}
-
-type WhiteListVotersList { //type wskazuje na embedding zamiast typowej referencji (do innej kolekcji)
+type WhiteListVotersListType {
   email            String
   name             String
   surname          String
   verificationCode String?
 }
 
-type VotersList {
-  type    VotersListType
-  content WhiteListVotersList[]
+model  WhiteListVotersList { 
+  content WhiteListVotersListType[]
+  @@base(VotersList, "WHITELIST")
+}
+
+model VotersList {
+  id      String @id @map("_id")
+  type    String
+  voting VotingSession?
+  @@discriminator(type)
+  @@map("votersList")
 }
 
 model AuthorizedVoter {
@@ -120,7 +124,8 @@ model VotingSession {
   status               VotingStatus
   activeQuestionNumber Int64Number?
   referenceLink        String?
-  votersList           VotersList?
+  voterListId          String?
+  votersList           VotersList? @relation(fields: [voterListId], references: [id])
   authorizedVoters     AuthorizedVoter[]
   startTime            DateTime
   endTime              DateTime
