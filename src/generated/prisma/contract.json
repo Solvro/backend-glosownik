@@ -24,6 +24,10 @@
       "model": "Verification",
       "namespace": "__unbound__"
     },
+    "votersList": {
+      "model": "VotersList",
+      "namespace": "__unbound__"
+    },
     "voting_session": {
       "model": "VotingSession",
       "namespace": "__unbound__"
@@ -33,15 +37,6 @@
     "namespaces": {
       "__unbound__": {
         "enum": {
-          "VotersListType": {
-            "codecId": "mongo/string@1",
-            "members": [
-              {
-                "name": "WHITELIST",
-                "value": "WHITELIST"
-              }
-            ]
-          },
           "VotingStatus": {
             "codecId": "mongo/string@1",
             "members": [
@@ -160,8 +155,12 @@
                 "cardinality": "N:1",
                 "nullable": false,
                 "on": {
-                  "localFields": ["userId"],
-                  "targetFields": ["id"]
+                  "localFields": [
+                    "userId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
                 },
                 "to": {
                   "model": "Admin",
@@ -277,8 +276,12 @@
               "accounts": {
                 "cardinality": "1:N",
                 "on": {
-                  "localFields": ["id"],
-                  "targetFields": ["userId"]
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "userId"
+                  ]
                 },
                 "to": {
                   "model": "Account",
@@ -288,8 +291,12 @@
               "sessions": {
                 "cardinality": "1:N",
                 "on": {
-                  "localFields": ["id"],
-                  "targetFields": ["userId"]
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "userId"
+                  ]
                 },
                 "to": {
                   "model": "Session",
@@ -299,8 +306,12 @@
               "votingSessions": {
                 "cardinality": "1:N",
                 "on": {
-                  "localFields": ["id"],
-                  "targetFields": ["adminId"]
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "adminId"
+                  ]
                 },
                 "to": {
                   "model": "VotingSession",
@@ -405,8 +416,12 @@
                 "cardinality": "N:1",
                 "nullable": false,
                 "on": {
-                  "localFields": ["votingSessionId"],
-                  "targetFields": ["id"]
+                  "localFields": [
+                    "votingSessionId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
                 },
                 "to": {
                   "model": "VotingSession",
@@ -508,8 +523,12 @@
                 "cardinality": "N:1",
                 "nullable": false,
                 "on": {
-                  "localFields": ["userId"],
-                  "targetFields": ["id"]
+                  "localFields": [
+                    "userId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
                 },
                 "to": {
                   "model": "Admin",
@@ -617,6 +636,62 @@
               }
             }
           },
+          "VotersList": {
+            "discriminator": {
+              "field": "type"
+            },
+            "fields": {
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/string@1",
+                  "kind": "scalar"
+                }
+              },
+              "type": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/string@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "voting": {
+                "cardinality": "1:1",
+                "nullable": true,
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "voterListId"
+                  ]
+                },
+                "to": {
+                  "model": "VotingSession",
+                  "namespace": "__unbound__"
+                }
+              }
+            },
+            "storage": {
+              "collection": "votersList",
+              "fields": {
+                "id": {
+                  "field": "_id"
+                },
+                "type": {
+                  "field": "type"
+                }
+              }
+            },
+            "variants": {
+              "WHITELIST": {
+                "model": "WhiteListVotersList",
+                "namespace": "__unbound__"
+              }
+            }
+          },
           "VotingSession": {
             "fields": {
               "activeQuestionNumber": {
@@ -702,14 +777,11 @@
                   "kind": "scalar"
                 }
               },
-              "votersList": {
+              "voterListId": {
                 "nullable": true,
                 "type": {
-                  "entityKind": "valueObject",
-                  "entityName": "VotersList",
-                  "kind": "valueObject",
-                  "namespaceId": "__unbound__",
-                  "plane": "storage"
+                  "codecId": "mongo/string@1",
+                  "kind": "scalar"
                 }
               }
             },
@@ -718,8 +790,12 @@
                 "cardinality": "N:1",
                 "nullable": false,
                 "on": {
-                  "localFields": ["adminId"],
-                  "targetFields": ["id"]
+                  "localFields": [
+                    "adminId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
                 },
                 "to": {
                   "model": "Admin",
@@ -729,11 +805,31 @@
               "authorizedVoters": {
                 "cardinality": "1:N",
                 "on": {
-                  "localFields": ["id"],
-                  "targetFields": ["votingSessionId"]
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "votingSessionId"
+                  ]
                 },
                 "to": {
                   "model": "AuthorizedVoter",
+                  "namespace": "__unbound__"
+                }
+              },
+              "votersList": {
+                "cardinality": "N:1",
+                "nullable": true,
+                "on": {
+                  "localFields": [
+                    "voterListId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "VotersList",
                   "namespace": "__unbound__"
                 }
               }
@@ -774,8 +870,38 @@
                 "updatedAt": {
                   "field": "updatedAt"
                 },
-                "votersList": {
-                  "field": "votersList"
+                "voterListId": {
+                  "field": "voterListId"
+                }
+              }
+            }
+          },
+          "WhiteListVotersList": {
+            "base": {
+              "model": "VotersList",
+              "namespace": "__unbound__"
+            },
+            "fields": {
+              "content": {
+                "many": {
+                  "elementNullable": false
+                },
+                "nullable": false,
+                "type": {
+                  "entityKind": "valueObject",
+                  "entityName": "WhiteListVotersListType",
+                  "kind": "valueObject",
+                  "namespaceId": "__unbound__",
+                  "plane": "storage"
+                }
+              }
+            },
+            "relations": {},
+            "storage": {
+              "collection": "votersList",
+              "fields": {
+                "content": {
+                  "field": "content"
                 }
               }
             }
@@ -812,10 +938,16 @@
                       "bsonType": "string"
                     },
                     "accessToken": {
-                      "bsonType": ["null", "string"]
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
                     },
                     "accessTokenExpiresAt": {
-                      "bsonType": ["null", "date"]
+                      "bsonType": [
+                        "null",
+                        "date"
+                      ]
                     },
                     "accountId": {
                       "bsonType": "string"
@@ -824,22 +956,37 @@
                       "bsonType": "date"
                     },
                     "idToken": {
-                      "bsonType": ["null", "string"]
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
                     },
                     "password": {
-                      "bsonType": ["null", "string"]
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
                     },
                     "providerId": {
                       "bsonType": "string"
                     },
                     "refreshToken": {
-                      "bsonType": ["null", "string"]
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
                     },
                     "refreshTokenExpiresAt": {
-                      "bsonType": ["null", "date"]
+                      "bsonType": [
+                        "null",
+                        "date"
+                      ]
                     },
                     "scope": {
-                      "bsonType": ["null", "string"]
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
                     },
                     "updatedAt": {
                       "bsonType": "date"
@@ -895,13 +1042,22 @@
                       "bsonType": "bool"
                     },
                     "image": {
-                      "bsonType": ["null", "string"]
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
                     },
                     "name": {
-                      "bsonType": ["null", "string"]
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
                     },
                     "surname": {
-                      "bsonType": ["null", "string"]
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
                     },
                     "updatedAt": {
                       "bsonType": "date"
@@ -1011,7 +1167,10 @@
                       "bsonType": "date"
                     },
                     "ipAddress": {
-                      "bsonType": ["null", "string"]
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
                     },
                     "token": {
                       "bsonType": "string"
@@ -1020,7 +1179,10 @@
                       "bsonType": "date"
                     },
                     "userAgent": {
-                      "bsonType": ["null", "string"]
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
                     },
                     "userId": {
                       "bsonType": "string"
@@ -1092,6 +1254,77 @@
                 "validationLevel": "strict"
               }
             },
+            "votersList": {
+              "kind": "mongo-collection",
+              "validator": {
+                "jsonSchema": {
+                  "bsonType": "object",
+                  "oneOf": [
+                    {
+                      "additionalProperties": false,
+                      "properties": {
+                        "_id": {
+                          "bsonType": "string"
+                        },
+                        "content": {
+                          "bsonType": "array",
+                          "items": {
+                            "additionalProperties": false,
+                            "bsonType": "object",
+                            "properties": {
+                              "email": {
+                                "bsonType": "string"
+                              },
+                              "name": {
+                                "bsonType": "string"
+                              },
+                              "surname": {
+                                "bsonType": "string"
+                              },
+                              "verificationCode": {
+                                "bsonType": [
+                                  "null",
+                                  "string"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "email",
+                              "name",
+                              "surname"
+                            ]
+                          }
+                        },
+                        "type": {
+                          "enum": [
+                            "WHITELIST"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "content",
+                        "type"
+                      ]
+                    }
+                  ],
+                  "properties": {
+                    "_id": {
+                      "bsonType": "string"
+                    },
+                    "type": {
+                      "bsonType": "string"
+                    }
+                  },
+                  "required": [
+                    "_id",
+                    "type"
+                  ]
+                },
+                "kind": "mongo-validator",
+                "validationAction": "error",
+                "validationLevel": "strict"
+              }
+            },
             "voting_session": {
               "kind": "mongo-collection",
               "validator": {
@@ -1103,7 +1336,10 @@
                       "bsonType": "string"
                     },
                     "activeQuestionNumber": {
-                      "bsonType": ["null", "long"]
+                      "bsonType": [
+                        "null",
+                        "long"
+                      ]
                     },
                     "adminId": {
                       "bsonType": "string"
@@ -1112,7 +1348,10 @@
                       "bsonType": "date"
                     },
                     "description": {
-                      "bsonType": ["null", "string"]
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
                     },
                     "endTime": {
                       "bsonType": "date"
@@ -1121,56 +1360,29 @@
                       "bsonType": "string"
                     },
                     "referenceLink": {
-                      "bsonType": ["null", "string"]
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
                     },
                     "startTime": {
                       "bsonType": "date"
                     },
                     "status": {
                       "bsonType": "string",
-                      "enum": ["ACTIVE", "SCHEDULED", "ARCHIVED"]
+                      "enum": [
+                        "ACTIVE",
+                        "SCHEDULED",
+                        "ARCHIVED"
+                      ]
                     },
                     "updatedAt": {
                       "bsonType": "date"
                     },
-                    "votersList": {
-                      "oneOf": [
-                        {
-                          "bsonType": "null"
-                        },
-                        {
-                          "additionalProperties": false,
-                          "bsonType": "object",
-                          "properties": {
-                            "content": {
-                              "bsonType": "array",
-                              "items": {
-                                "additionalProperties": false,
-                                "bsonType": "object",
-                                "properties": {
-                                  "email": {
-                                    "bsonType": "string"
-                                  },
-                                  "name": {
-                                    "bsonType": "string"
-                                  },
-                                  "surname": {
-                                    "bsonType": "string"
-                                  },
-                                  "verificationCode": {
-                                    "bsonType": ["null", "string"]
-                                  }
-                                },
-                                "required": ["email", "name", "surname"]
-                              }
-                            },
-                            "type": {
-                              "bsonType": "string",
-                              "enum": ["WHITELIST"]
-                            }
-                          },
-                          "required": ["content", "type"]
-                        }
+                    "voterListId": {
+                      "bsonType": [
+                        "null",
+                        "string"
                       ]
                     }
                   },
@@ -1192,37 +1404,7 @@
             }
           },
           "valueObject": {
-            "VotersList": {
-              "fields": {
-                "content": {
-                  "many": {
-                    "elementNullable": false
-                  },
-                  "nullable": false,
-                  "type": {
-                    "entityKind": "valueObject",
-                    "entityName": "WhiteListVotersList",
-                    "kind": "valueObject",
-                    "namespaceId": "__unbound__",
-                    "plane": "storage"
-                  }
-                },
-                "type": {
-                  "nullable": false,
-                  "type": {
-                    "codecId": "mongo/string@1",
-                    "kind": "scalar"
-                  },
-                  "valueSet": {
-                    "entityKind": "valueSet",
-                    "entityName": "VotersListType",
-                    "namespaceId": "__unbound__",
-                    "plane": "storage"
-                  }
-                }
-              }
-            },
-            "WhiteListVotersList": {
+            "WhiteListVotersListType": {
               "fields": {
                 "email": {
                   "nullable": false,
@@ -1256,13 +1438,13 @@
             }
           },
           "valueSet": {
-            "VotersListType": {
-              "kind": "valueSet",
-              "values": ["WHITELIST"]
-            },
             "VotingStatus": {
               "kind": "valueSet",
-              "values": ["ACTIVE", "SCHEDULED", "ARCHIVED"]
+              "values": [
+                "ACTIVE",
+                "SCHEDULED",
+                "ARCHIVED"
+              ]
             }
           }
         },
@@ -1270,7 +1452,7 @@
         "kind": "mongo-database"
       }
     },
-    "storageHash": "5f4c1672757bb5ae77de2cf16227e70c96b5bc4688499c5f543e9e8762be5d14"
+    "storageHash": "09fbb0b54cf6216124dad9352a9e8a39a2222d6bc54adee09a06e12c60b48867"
   },
   "requiredCapabilities": [],
   "extensions": {},
