@@ -1,19 +1,19 @@
-import { Controller, Post, Get, Param } from "@nestjs/common";
-import {
-  ApiOkResponse,
-  ApiOperation,
-  ApiTags,
-  ApiForbiddenResponse,
-  ApiNotFoundResponse,
-  ApiCookieAuth,
-  ApiUnauthorizedResponse,
-} from "@nestjs/swagger";
-
 import { Session } from "@thallesp/nestjs-better-auth";
 import type { UserSession } from "@thallesp/nestjs-better-auth";
 
-import { VotingSessionService } from "./voting-session.service";
+import { Controller, Get, Param, Post } from "@nestjs/common";
+import {
+  ApiCookieAuth,
+  ApiForbiddenResponse,
+  ApiNotFoundResponse,
+  ApiOkResponse,
+  ApiOperation,
+  ApiTags,
+  ApiUnauthorizedResponse,
+} from "@nestjs/swagger";
+
 import { VotersListResponseDto } from "./dto/voters-list-response.dto";
+import { VotingSessionService } from "./voting-session.service";
 
 @Controller("voting-session")
 @ApiTags("voting-session")

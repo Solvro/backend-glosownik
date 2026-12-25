@@ -1,8 +1,9 @@
 import {
+  ForbiddenException,
   Injectable,
   NotFoundException,
-  ForbiddenException,
 } from "@nestjs/common";
+
 import { PrismaService } from "../prisma/prisma.service";
 import { VotersListResponseDto } from "./dto/voters-list-response.dto";
 
