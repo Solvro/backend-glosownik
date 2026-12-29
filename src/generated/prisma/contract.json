@@ -160,8 +160,12 @@
                 "cardinality": "N:1",
                 "nullable": false,
                 "on": {
-                  "localFields": ["userId"],
-                  "targetFields": ["id"]
+                  "localFields": [
+                    "userId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
                 },
                 "to": {
                   "model": "Admin",
@@ -277,8 +281,12 @@
               "accounts": {
                 "cardinality": "1:N",
                 "on": {
-                  "localFields": ["id"],
-                  "targetFields": ["userId"]
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "userId"
+                  ]
                 },
                 "to": {
                   "model": "Account",
@@ -288,8 +296,12 @@
               "sessions": {
                 "cardinality": "1:N",
                 "on": {
-                  "localFields": ["id"],
-                  "targetFields": ["userId"]
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "userId"
+                  ]
                 },
                 "to": {
                   "model": "Session",
@@ -299,8 +311,12 @@
               "votingSessions": {
                 "cardinality": "1:N",
                 "on": {
-                  "localFields": ["id"],
-                  "targetFields": ["adminId"]
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "adminId"
+                  ]
                 },
                 "to": {
                   "model": "VotingSession",
@@ -405,8 +421,12 @@
                 "cardinality": "N:1",
                 "nullable": false,
                 "on": {
-                  "localFields": ["votingSessionId"],
-                  "targetFields": ["id"]
+                  "localFields": [
+                    "votingSessionId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
                 },
                 "to": {
                   "model": "VotingSession",
@@ -508,8 +528,12 @@
                 "cardinality": "N:1",
                 "nullable": false,
                 "on": {
-                  "localFields": ["userId"],
-                  "targetFields": ["id"]
+                  "localFields": [
+                    "userId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
                 },
                 "to": {
                   "model": "Admin",
@@ -648,7 +672,7 @@
                 }
               },
               "endTime": {
-                "nullable": false,
+                "nullable": true,
                 "type": {
                   "codecId": "mongo/date@1",
                   "kind": "scalar"
@@ -676,7 +700,7 @@
                 }
               },
               "startTime": {
-                "nullable": false,
+                "nullable": true,
                 "type": {
                   "codecId": "mongo/date@1",
                   "kind": "scalar"
@@ -718,8 +742,12 @@
                 "cardinality": "N:1",
                 "nullable": false,
                 "on": {
-                  "localFields": ["adminId"],
-                  "targetFields": ["id"]
+                  "localFields": [
+                    "adminId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
                 },
                 "to": {
                   "model": "Admin",
@@ -729,8 +757,12 @@
               "authorizedVoters": {
                 "cardinality": "1:N",
                 "on": {
-                  "localFields": ["id"],
-                  "targetFields": ["votingSessionId"]
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "votingSessionId"
+                  ]
                 },
                 "to": {
                   "model": "AuthorizedVoter",
@@ -812,10 +844,16 @@
                       "bsonType": "string"
                     },
                     "accessToken": {
-                      "bsonType": ["null", "string"]
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
                     },
                     "accessTokenExpiresAt": {
-                      "bsonType": ["null", "date"]
+                      "bsonType": [
+                        "null",
+                        "date"
+                      ]
                     },
                     "accountId": {
                       "bsonType": "string"
@@ -824,22 +862,37 @@
                       "bsonType": "date"
                     },
                     "idToken": {
-                      "bsonType": ["null", "string"]
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
                     },
                     "password": {
-                      "bsonType": ["null", "string"]
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
                     },
                     "providerId": {
                       "bsonType": "string"
                     },
                     "refreshToken": {
-                      "bsonType": ["null", "string"]
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
                     },
                     "refreshTokenExpiresAt": {
-                      "bsonType": ["null", "date"]
+                      "bsonType": [
+                        "null",
+                        "date"
+                      ]
                     },
                     "scope": {
-                      "bsonType": ["null", "string"]
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
                     },
                     "updatedAt": {
                       "bsonType": "date"
@@ -895,13 +948,22 @@
                       "bsonType": "bool"
                     },
                     "image": {
-                      "bsonType": ["null", "string"]
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
                     },
                     "name": {
-                      "bsonType": ["null", "string"]
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
                     },
                     "surname": {
-                      "bsonType": ["null", "string"]
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
                     },
                     "updatedAt": {
                       "bsonType": "date"
@@ -1011,7 +1073,10 @@
                       "bsonType": "date"
                     },
                     "ipAddress": {
-                      "bsonType": ["null", "string"]
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
                     },
                     "token": {
                       "bsonType": "string"
@@ -1020,7 +1085,10 @@
                       "bsonType": "date"
                     },
                     "userAgent": {
-                      "bsonType": ["null", "string"]
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
                     },
                     "userId": {
                       "bsonType": "string"
@@ -1103,7 +1171,10 @@
                       "bsonType": "string"
                     },
                     "activeQuestionNumber": {
-                      "bsonType": ["null", "long"]
+                      "bsonType": [
+                        "null",
+                        "long"
+                      ]
                     },
                     "adminId": {
                       "bsonType": "string"
@@ -1112,23 +1183,39 @@
                       "bsonType": "date"
                     },
                     "description": {
-                      "bsonType": ["null", "string"]
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
                     },
                     "endTime": {
-                      "bsonType": "date"
+                      "bsonType": [
+                        "null",
+                        "date"
+                      ]
                     },
                     "name": {
                       "bsonType": "string"
                     },
                     "referenceLink": {
-                      "bsonType": ["null", "string"]
+                      "bsonType": [
+                        "null",
+                        "string"
+                      ]
                     },
                     "startTime": {
-                      "bsonType": "date"
+                      "bsonType": [
+                        "null",
+                        "date"
+                      ]
                     },
                     "status": {
                       "bsonType": "string",
-                      "enum": ["ACTIVE", "SCHEDULED", "ARCHIVED"]
+                      "enum": [
+                        "ACTIVE",
+                        "SCHEDULED",
+                        "ARCHIVED"
+                      ]
                     },
                     "updatedAt": {
                       "bsonType": "date"
@@ -1158,18 +1245,30 @@
                                     "bsonType": "string"
                                   },
                                   "verificationCode": {
-                                    "bsonType": ["null", "string"]
+                                    "bsonType": [
+                                      "null",
+                                      "string"
+                                    ]
                                   }
                                 },
-                                "required": ["email", "name", "surname"]
+                                "required": [
+                                  "email",
+                                  "name",
+                                  "surname"
+                                ]
                               }
                             },
                             "type": {
                               "bsonType": "string",
-                              "enum": ["WHITELIST"]
+                              "enum": [
+                                "WHITELIST"
+                              ]
                             }
                           },
-                          "required": ["content", "type"]
+                          "required": [
+                            "content",
+                            "type"
+                          ]
                         }
                       ]
                     }
@@ -1178,9 +1277,7 @@
                     "_id",
                     "adminId",
                     "createdAt",
-                    "endTime",
                     "name",
-                    "startTime",
                     "status",
                     "updatedAt"
                   ]
@@ -1258,11 +1355,17 @@
           "valueSet": {
             "VotersListType": {
               "kind": "valueSet",
-              "values": ["WHITELIST"]
+              "values": [
+                "WHITELIST"
+              ]
             },
             "VotingStatus": {
               "kind": "valueSet",
-              "values": ["ACTIVE", "SCHEDULED", "ARCHIVED"]
+              "values": [
+                "ACTIVE",
+                "SCHEDULED",
+                "ARCHIVED"
+              ]
             }
           }
         },
@@ -1270,7 +1373,7 @@
         "kind": "mongo-database"
       }
     },
-    "storageHash": "5f4c1672757bb5ae77de2cf16227e70c96b5bc4688499c5f543e9e8762be5d14"
+    "storageHash": "69b387dc3aaa0d652c2d0d021b7c284077d05d476b59f9f40a0ebb096cd07c72"
   },
   "requiredCapabilities": [],
   "extensions": {},
