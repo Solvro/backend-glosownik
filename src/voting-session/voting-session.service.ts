@@ -5,18 +5,15 @@ import {
 } from "@nestjs/common";
 
 import { PrismaService } from "../prisma/prisma.service";
-import { VotersListResponseDto } from "./dto/voters-list-response.dto";
-
-import { PrismaService } from "../prisma/prisma.service";
 import { CreateVotingSessionResponseDto } from "./dto/create-voting-session-response.dto";
+import { VotersListResponseDto } from "./dto/voters-list-response.dto";
 
 @Injectable()
 export class VotingSessionService {
-
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(private readonly prismaService: PrismaService) {}
 
   private async nameGenerator(userId: string) {
-    const createdAmount = await this.prisma.database.orm.voting_session
+    const createdAmount = await this.prismaService.database.orm.voting_session
       .where({ adminId: userId })
       .select("id")
       .all();
@@ -29,7 +26,7 @@ export class VotingSessionService {
     const title = await this.nameGenerator(adminId);
     const now = new Date();
 
-    const data = await this.prisma.database.orm.voting_session.create({
+    const data = await this.prismaService.database.orm.voting_session.create({
       id: crypto.randomUUID(),
       adminId,
       name: title,

@@ -4,17 +4,17 @@ import type { UserSession } from "@thallesp/nestjs-better-auth";
 import { Controller, Get, Param, Post } from "@nestjs/common";
 import {
   ApiCookieAuth,
+  ApiCreatedResponse,
   ApiForbiddenResponse,
   ApiNotFoundResponse,
   ApiOkResponse,
   ApiOperation,
   ApiTags,
   ApiUnauthorizedResponse,
-  ApiCreatedResponse,
 } from "@nestjs/swagger";
 
-import { VotersListResponseDto } from "./dto/voters-list-response.dto";
 import { CreateVotingSessionResponseDto } from "./dto/create-voting-session-response.dto";
+import { VotersListResponseDto } from "./dto/voters-list-response.dto";
 import { VotingSessionService } from "./voting-session.service";
 
 @Controller("voting-session")
