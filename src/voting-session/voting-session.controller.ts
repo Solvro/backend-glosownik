@@ -5,6 +5,7 @@ import {
   ApiOperation,
   ApiTags,
   ApiForbiddenResponse,
+  ApiUnauthorizedResponse,
 } from "@nestjs/swagger";
 import { VotingSessionService } from "./voting-session.service";
 import { UpdateMetaDto } from "./dto/update-meta.dto";
@@ -45,6 +46,7 @@ export class VotingSessionController {
   @ApiForbiddenResponse({
     description: "User not allowed to update voting session meta data",
   })
+  @ApiUnauthorizedResponse({ description: "User not authenticated" })
   async updateMeta(
     @Param("votingId") id: string,
     @Body() updateMetaDto: UpdateMetaDto,
