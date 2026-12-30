@@ -1,9 +1,16 @@
 import { Body, Controller, Param, Patch, Post, Get } from "@nestjs/common";
-import { ApiOkResponse, ApiOperation, ApiTags } from "@nestjs/swagger";
-
+import {
+  ApiNotFoundResponse,
+  ApiOkResponse,
+  ApiOperation,
+  ApiTags,
+  ApiForbiddenResponse,
+} from "@nestjs/swagger";
 import { VotingSessionService } from "./voting-session.service";
 import { UpdateMetaDto } from "./dto/update-meta.dto";
-import { AllowAnonymous } from "@thallesp/nestjs-better-auth";
+import { AllowAnonymous, Session } from "@thallesp/nestjs-better-auth";
+import type { UserSession } from "@thallesp/nestjs-better-auth";
+import { VotingSessionMetaResponseDto } from "./dto/response-meta.dto";
 
 @Controller("voting-session")
 @ApiTags("voting-session")
@@ -17,18 +24,36 @@ export class VotingSessionController {
     return this.votingSessionService.createVotingSession();
   }
 
-  @Get(":id/meta")
+  @Get(":votingId/meta")
   @AllowAnonymous()
   @ApiOperation({ description: "Get voting session meta data" })
-  @ApiOkResponse({ description: "Voting meta get success" })
-  get(@Param("id") id: string) {
-    return this.votingSessionService.getMetaService(id);
+  @ApiOkResponse({
+    description: "Voting meta get success",
+    type: VotingSessionMetaResponseDto,
+  })
+  @ApiNotFoundResponse({
+    description: "Voting session not found",
+  })
+  async get(@Param("votingId") id: string) {
+    return await this.votingSessionService.getMetaService(id);
   }
 
-  @Patch(":id/meta")
+  @Patch(":votingId/meta")
   @ApiOperation({ description: "Update voting session meta data" })
   @ApiOkResponse({ description: "Voting meta data update success" })
-  updateMeta(@Param("id") id: string, @Body() updateMetaDto: UpdateMetaDto) {
-    return this.votingSessionService.updateMetaService(id, updateMetaDto);
+  @ApiNotFoundResponse({ description: "Voting session not found" })
+  @ApiForbiddenResponse({
+    description: "User not allowed to update voting session meta data",
+  })
+  async updateMeta(
+    @Param("votingId") id: string,
+    @Body() updateMetaDto: UpdateMetaDto,
+    @Session() session: UserSession,
+  ) {
+    return await this.votingSessionService.updateMetaService(
+      id,
+      updateMetaDto,
+      session,
+    );
   }
 }

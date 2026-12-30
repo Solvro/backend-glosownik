@@ -1,7 +1,12 @@
-import { Injectable, NotFoundException } from "@nestjs/common";
+import {
+  ForbiddenException,
+  Injectable,
+  NotFoundException,
+} from "@nestjs/common";
 import { PrismaService } from "../prisma/prisma.service";
 import { UpdateMetaDto } from "./dto/update-meta.dto";
 import { VotingSessionMetaResponseDto } from "./dto/response-meta.dto";
+import { UserSession } from "@thallesp/nestjs-better-auth";
 
 @Injectable()
 export class VotingSessionService {
@@ -14,10 +19,18 @@ export class VotingSessionService {
   async getMetaService(id: string): Promise<VotingSessionMetaResponseDto> {
     const session = await this.prismaService.database.orm.voting_session
       .where({ id })
-      .select("id", "name", "description", "adminId")
+      .select(
+        "id",
+        "name",
+        "description",
+        "adminId",
+        "status",
+        "createdAt",
+        "updatedAt",
+      )
       .first();
 
-    if (!session) {
+    if (session == null) {
       throw new NotFoundException(`Voting session with not found. id: ${id}`);
     }
 
@@ -26,18 +39,44 @@ export class VotingSessionService {
       .select("id", "name", "surname")
       .first();
 
-    if (!admin) {
+    if (admin == null) {
       throw new NotFoundException(
         `Admin with not found. id: ${session.adminId}`,
       );
     }
 
-    const { adminId, ...sessionMetaData } = session;
+    const { adminId, ...sessionMetadata } = session;
 
-    return { ...sessionMetaData, admin: admin };
+    return { ...sessionMetadata, admin };
   }
 
-  updateMetaService(id: string, updateMetaDto: UpdateMetaDto) {
-    return this.prismaService.database.orm.admin.all();
+  async updateMetaService(
+    id: string,
+    updateMetaDto: UpdateMetaDto,
+    session: UserSession,
+  ) {
+    const sessionResult = await this.prismaService.database.orm.voting_session
+      .where({ id })
+      .select()
+      .first();
+
+    if (sessionResult == null) {
+      throw new NotFoundException(`No votings session with ${id} found in db`);
+    }
+
+    if (sessionResult.adminId !== session.user.id) {
+      throw new ForbiddenException(
+        `User ${session.user.id} not allowed to change data of voting ${id}`,
+      );
+    }
+
+    const updated = await this.prismaService.database.orm.voting_session
+      .where({ id })
+      .update({
+        name: updateMetaDto.name,
+        description: updateMetaDto.description,
+      });
+
+    return updated;
   }
 }
